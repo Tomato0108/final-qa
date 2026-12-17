@@ -1,0 +1,10 @@
+<%- include("header") %>
+<h1><%= title %></h1>
+<div class="surface stack">
+  <p>「<%= question.title %>」を削除すると、この質問に付いた回答も削除されます。</p>
+  <form class="actions" action="/questions/<%= question.id %>/delete" method="post">
+    <button class="danger" type="submit">質問を削除する</button>
+    <a href="/questions/<%= question.id %>">キャンセル</a>
+  </form>
+</div>
+<%- include("footer") %>
