@@ -1,0 +1,43 @@
+<%- include("header") %>
+<a class="back" href="/questions">← 質問一覧</a>
+<article class="surface">
+  <p class="meta"><span class="category"><%= categories[question.category] %></span> <time datetime="<%= question.createdAt.toISOString() %>"><%= formatDate(question.createdAt) %></time></p>
+  <h1><%= question.title %></h1>
+  <p class="meta">投稿者 <%= question.authorName %></p>
+  <p class="body-text"><%= question.content %></p>
+  <div class="actions">
+    <a href="/questions/<%= question.id %>/edit">質問を編集</a>
+    <a class="danger-link" href="/questions/<%= question.id %>/delete">質問を削除</a>
+  </div>
+</article>
+
+<section aria-labelledby="answers">
+  <h2 id="answers">回答（<%= answers.length %>件）</h2>
+  <% if (answers.length === 0) { %><p class="meta">まだ回答はありません。</p><% } %>
+  <% for (const answer of answers) { %>
+    <article class="answer">
+      <p class="meta"><strong><%= answer.authorName %></strong> <time datetime="<%= answer.createdAt.toISOString() %>"><%= formatDate(answer.createdAt) %></time></p>
+      <p class="body-text"><%= answer.content %></p>
+      <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete" method="post">
+        <button class="quiet" type="submit">この回答を削除</button>
+      </form>
+    </article>
+  <% } %>
+</section>
+
+<section aria-labelledby="answer-form">
+  <h2 id="answer-form">回答を投稿</h2>
+  <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+  <form class="surface stack" action="/questions/<%= question.id %>/answers" method="post">
+    <div>
+      <label for="authorName">回答者名</label>
+      <input id="authorName" name="authorName" value="<%= draft.authorName %>" required>
+    </div>
+    <div>
+      <label for="content">回答内容</label>
+      <textarea id="content" name="content" rows="4" required><%= draft.content %></textarea>
+    </div>
+    <button type="submit">回答する</button>
+  </form>
+</section>
+<%- include("footer") %>
